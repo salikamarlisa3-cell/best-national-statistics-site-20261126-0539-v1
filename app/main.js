@@ -174,6 +174,15 @@ function viewEconomy() {
   <section class="block"><h2>IPM menurut provinsi — tertinggi dan terendah</h2>
   <p class="sub">Indeks Pembangunan Manusia 2024 menggabungkan kesehatan, pendidikan, dan pengeluaran. Kesenjangan antara DI Yogyakarta dan Papua Pegunungan masih lebar — itulah pekerjaan rumah pembangunan.</p>
   <div class="panel"><canvas class="chart" id="hdiChart" role="img" aria-label="Grafik batang IPM provinsi tertinggi dan terendah tahun 2024"></canvas></div></section>
+  <section class="block"><h2>Penduduk menurut kawasan</h2>
+  <p class="sub">Dari 281,6 juta penduduk pertengahan 2024, lebih dari separuh tinggal di Jawa. Tabel ini menjumlahkan penduduk 38 provinsi per kawasan dari data BPS yang sama.</p>
+  <div class="panel table-wrap"><table class="data"><thead><tr><th>Kawasan</th><th class="num">Provinsi</th><th class="num">Penduduk 2024</th><th class="num">Pangsa nasional</th></tr></thead><tbody>
+  ${[...new Set(PROVINCES.map((p) => p.island))].map((isl) => {
+    const rows = PROVINCES.filter((p) => p.island === isl);
+    const tot = rows.reduce((s, p) => s + p.pop, 0);
+    return `<tr><td><strong>${isl}</strong></td><td class="num">${rows.length}</td><td class="num">${fmt(tot)}</td><td class="num">${((tot / NATIONAL.population2024) * 100).toFixed(1).replace(".", ",")}%</td></tr>`;
+  }).join("")}
+  </tbody></table></div></section>
   <section class="block"><h2>Kemiskinan menurut provinsi — tertinggi</h2>
   <p class="sub">Persentase penduduk miskin September 2024. Nasional: 8,57%. Papua Pegunungan (34,43%) dan Papua Tengah (32,97%) jauh di atas rata-rata; Bali terendah di 3,80%.</p>
   <div class="panel"><canvas class="chart" id="povChart" role="img" aria-label="Grafik batang persentase kemiskinan provinsi tertinggi September 2024"></canvas></div></section>`;
